@@ -66,6 +66,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        XWebSession.ensureRestored(this);
         downloads = Downloads.get(this);
         theme = UiTheme.of(UiTheme.loadMode(this));
         nickname = UiTheme.loadNickname(this);
@@ -568,7 +569,7 @@ public final class MainActivity extends Activity {
                 .setMessage("已登录 X 账号。发送 X 链接时会自动使用当前登录状态解析图片和视频（支持敏感和受限内容）。")
                 .setPositiveButton("关闭", null)
                 .setNeutralButton("更换 Cookie", (dialog, which) -> showXCookieDialog())
-                .setNegativeButton("退出登录", (dialog, which) -> XWebSession.logout(() -> {
+                .setNegativeButton("退出登录", (dialog, which) -> XWebSession.logout(this, () -> {
                     if (!isDestroyed()) updateXAccountButton();
                     Toast.makeText(getApplicationContext(), "已退出 X 账号。", Toast.LENGTH_SHORT).show();
                 }))
@@ -598,7 +599,7 @@ public final class MainActivity extends Activity {
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             try {
-                XWebSession.importCookies(cookieInput.getText().toString());
+                XWebSession.importCookies(this, cookieInput.getText().toString());
                 updateXAccountButton();
                 Toast.makeText(getApplicationContext(), "X 账号已登录", Toast.LENGTH_SHORT).show();
                 dialog.dismiss();

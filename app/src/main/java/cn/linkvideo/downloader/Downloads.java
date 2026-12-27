@@ -94,6 +94,7 @@ final class Downloads {
 
     private List<MediaFile> resolveX(URI link) throws IOException {
         String id = XEmbedResolver.resolvePostId(link);
+        XWebSession.ensureRestored(context);
         if (XWebSession.loggedIn()) {
             try {
                 return XWebResolver.resolve(context, id);
